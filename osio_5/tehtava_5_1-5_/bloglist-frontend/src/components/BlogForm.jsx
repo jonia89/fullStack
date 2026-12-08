@@ -1,37 +1,38 @@
-import { useState } from "react";
-import blogService from "../services/blogs";
+import { useState } from 'react'
+import blogService from '../services/blogs'
 
-const BlogForm = ({ blogs, setBlogs, setErrorMessage }) => {
-  const [visible, setVisible] = useState(false);
-  const [blogTitle, setBlogTitle] = useState("");
-  const [author, setAuthor] = useState("");
-  const [blogUrl, setBlogUrl] = useState("");
+const BlogForm = ({ blogs, setBlogs, setErrorMessage, user }) => {
+  const [visible, setVisible] = useState(false)
+  const [blogTitle, setBlogTitle] = useState('')
+  const [author, setAuthor] = useState('')
+  const [blogUrl, setBlogUrl] = useState('')
 
   const handleCreateBlog = async (event) => {
-    event.preventDefault();
+    event.preventDefault()
     try {
       const newBlog = await blogService.create({
         title: blogTitle,
         author,
         url: blogUrl,
-      });
-      setBlogs([...blogs, newBlog]);
-      setAuthor("");
-      setBlogTitle("");
-      setBlogUrl("");
+        user: user
+      })
+      setBlogs([...blogs, newBlog])
+      setAuthor('')
+      setBlogTitle('')
+      setBlogUrl('')
       toggleVisibility()
-      setErrorMessage(`a new blog ${newBlog.title} by ${newBlog.author} added`);
+      setErrorMessage(`a new blog ${newBlog.title} by ${newBlog.author} added`)
       setTimeout(() => {
-        setErrorMessage(null);
-      }, 5000);
+        setErrorMessage(null)
+      }, 5000)
     } catch {
-      console.error();
+      console.error()
     }
-  };
+  }
 
   const toggleVisibility = () => {
-    setVisible(!visible);
-  };
+    setVisible(!visible)
+  }
 
   return !visible ? (
     <button onClick={toggleVisibility}>create new blog</button>
@@ -72,7 +73,7 @@ const BlogForm = ({ blogs, setBlogs, setErrorMessage }) => {
       </div>
       <button onClick={toggleVisibility}>cancel</button>
     </form>
-  );
-};
+  )
+}
 
-export default BlogForm;
+export default BlogForm

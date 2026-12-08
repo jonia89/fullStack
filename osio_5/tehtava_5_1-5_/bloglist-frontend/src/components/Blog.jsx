@@ -1,34 +1,34 @@
-import { useState } from "react";
-import blogService from "../services/blogs";
+import { useState } from 'react'
+import blogService from '../services/blogs'
 
 const Blog = ({ blog, handleDeleteBlog, user }) => {
   const blogStyle = {
     paddingTop: 10,
     paddingLeft: 2,
-    border: "solid",
+    border: 'solid',
     borderWidth: 1,
     marginBottom: 5,
-  };
+  }
 
-  const [visible, setVisible] = useState(false);
-  const [likes, setLikes] = useState(blog.likes);
+  const [visible, setVisible] = useState(false)
+  const [likes, setLikes] = useState(blog.likes)
 
   const toggleVisibility = () => {
-    setVisible(!visible);
-  };
+    setVisible(!visible)
+  }
 
   const handleLike = async (id) => {
-    setLikes(likes + 1);
+    setLikes(likes + 1)
     await blogService.update(id, {
       ...blog,
       likes: likes + 1,
-    });
-  };
+    })
+  }
 
   return (
     <div style={blogStyle}>
       {blog.title} {blog.author}
-      <button onClick={toggleVisibility}>{!visible ? "view" : "hide"}</button>
+      <button onClick={toggleVisibility}>{!visible ? 'view' : 'hide'}</button>
       {visible && (
         <div>
           <a href={blog.url} target="_blank">
@@ -38,10 +38,10 @@ const Blog = ({ blog, handleDeleteBlog, user }) => {
             likes: {likes}
             <button onClick={() => handleLike(blog.id)}>like</button>
           </div>
-          <div>{blog.user.username}</div>
+          <div>{blog.user.name}</div>
           {blog.user.username === user.username && (
             <button
-              style={{ backgroundColor: "blue" }}
+              style={{ backgroundColor: 'blue' }}
               onClick={handleDeleteBlog}
             >
               delete
@@ -50,7 +50,7 @@ const Blog = ({ blog, handleDeleteBlog, user }) => {
         </div>
       )}
     </div>
-  );
-};
+  )
+}
 
-export default Blog;
+export default Blog
